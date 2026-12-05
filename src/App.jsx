@@ -10,6 +10,8 @@ import StatusList from "./components/StatusList.jsx";
 import About from "./components/About.jsx";
 import NotFound from "./components/NotFound.jsx";
 import LoginPage from "./components/LoginPage.jsx";
+import RequireAuth from "./components/RequireAuth.jsx";
+import RedirectIfSignedIn from "./components/RedirectIfSignedIn.jsx";
 import OldShelf from "./components/OldShelf.jsx";
 
 function App() {
@@ -31,9 +33,13 @@ function App() {
             path="books/done"
             element={<StatusList status="finished" title="Finished" />}
           />
-          <Route path="books/new" element={<AddBook />} />
+          <Route element={<RequireAuth />}>
+            <Route path="books/new" element={<AddBook />} />
+          </Route>
           <Route path="books/:id" element={<BookDetail />} />
-          <Route path="login" element={<LoginPage />} />
+          <Route element={<RedirectIfSignedIn />}>
+            <Route path="login" element={<LoginPage />} />
+          </Route>
           <Route path="about" element={<About />} />
           <Route path="shelf" element={<OldShelf />} />
           <Route path="*" element={<NotFound />} />

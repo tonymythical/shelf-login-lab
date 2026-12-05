@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 
-import { API, DEV_TOKEN } from "../api.js";
 import { useBooks } from "../context/BooksContext.jsx";
+import { useAuthFetch } from "../hooks/useAuthFetch.js";
 import { STATUSES, LABELS } from "./StatusTag.jsx";
 
 function AddBook() {
@@ -14,18 +14,16 @@ function AddBook() {
     formState: { errors, isSubmitting },
   } = useForm({ shouldUnregister: true });
   const { dispatch } = useBooks();
+  const authFetch = useAuthFetch();
   const navigate = useNavigate();
 
   const status = watch("status");
 
   async function saveBook(data) {
     try {
-      const res = await fetch(API, {
+      const res = await authFetch("/api/books", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${DEV_TOKEN}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 

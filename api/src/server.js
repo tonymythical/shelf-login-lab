@@ -1,12 +1,5 @@
 import { createApp } from './app.js';
 
-/**
- * The only file that listens.
- *
- * 4000 because the course already says 4000. `w10.2` has
- * `const BASE = "http://localhost:4000"` on a slide and calls it "a constant
- * since Week 4", so this is not a free choice -- the decks picked it first.
- */
 const port = Number(process.env.PORT) || 4000;
 
 const server = createApp().listen(port, (err) => {
@@ -26,8 +19,6 @@ const server = createApp().listen(port, (err) => {
 	console.log('Data lives in memory. Stopping this server forgets every change.');
 });
 
-// Ctrl-C should end the process, not leave the port held by something invisible
-// that the next `npm run dev` then fails to bind. `node --watch` restarts often.
 for (const signal of ['SIGTERM', 'SIGINT']) {
 	process.on(signal, () => {
 		server.close(() => process.exit(0));

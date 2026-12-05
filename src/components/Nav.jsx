@@ -1,12 +1,15 @@
 import { NavLink } from "react-router";
 
 import JumpToBook from "./JumpToBook.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function navClass({ isActive }) {
   return isActive ? "nav-link nav-on" : "nav-link";
 }
 
 function Nav() {
+  const { user, logout } = useAuth();
+
   return (
     <nav className="nav">
       <NavLink end to="/" className={navClass}>
@@ -28,9 +31,18 @@ function Nav() {
         About
       </NavLink>
       <JumpToBook />
-      <NavLink to="/login" className={navClass}>
-        Sign in
-      </NavLink>
+      {user ? (
+        <button
+          className="nav-link nav-button"
+          onClick={() => logout()}
+        >
+          Log out {user.name}
+        </button>
+      ) : (
+        <NavLink to="/login" className={navClass}>
+          Sign in
+        </NavLink>
+      )}
     </nav>
   );
 }
